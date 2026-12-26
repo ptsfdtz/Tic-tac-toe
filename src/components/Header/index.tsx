@@ -1,22 +1,14 @@
 import style from "./style.module.css";
-import { useEffect } from "react";
-export const Header = () => {
-  const savedGameCount = localStorage.getItem("gameCount");
 
-  useEffect(() => {
-    if (savedGameCount) {
-      localStorage.setItem("gameCount", String(Number(savedGameCount) + 1));
-    } else {
-      localStorage.setItem("gameCount", "1");
-    }
-  }, [savedGameCount]);
+export const Header = ({ played }: { played: number }) => {
   return (
     <div className={style.header}>
       <div className={style.title}>Tic Tac Toe</div>
       <div className={style.links}>
-        <div className={style.play_count}>Played: {savedGameCount} times</div>
+        <div className={style.play_count}>Played: {played}</div>
         <a
-          href="https://github.com/your-repo"
+          href="https://github.com/ptsfdtz/Tic-tac-toe"
+          aria-label="Project on GitHub"
           target="_blank"
           rel="noopener noreferrer"
           className={style.github_link}

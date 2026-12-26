@@ -1,20 +1,20 @@
 .game {
   text-align: center;
   font-family: Arial, sans-serif;
-  margin-top: 150px;
+  --side: min(28vw, 19vh, 100px);
 }
 
 .board {
   display: grid;
-  grid-template-columns: repeat(3, 100px);
+  grid-template-columns: repeat(3, var(--side));
   gap: 8px;
   justify-content: center;
   margin: 20px auto;
 }
 
 .cell {
-  width: 100px;
-  height: 100px;
+  width: var(--side);
+  height: var(--side);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -25,7 +25,7 @@
   cursor: pointer;
 }
 
-.cell:hover {
+.cell:enabled:hover {
   background-color: #5c94b0;
 }
 
@@ -49,26 +49,16 @@
 }
 
 .icon {
-  font-size: 50px;
-  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s ease-in-out, opacity 0.3s ease;
+  font-size: calc(var(--side) / 2);
 }
 
-.icon.animate {
-  transform: scale(1.2);
-  opacity: 0.7;
-}
+.cell:disabled { cursor: default; }
+.cell.winning { box-shadow: inset 0 0 0 4px #3a4559; }
+.reset:disabled { opacity: 0.5; cursor: default; }
 
-.cell:hover .icon.xCell {
-  color: #ff6347; /* New color for X on hover */
-}
-
-.cell:hover .icon.oCell {
-  color: #87cefa; /* New color for O on hover */
-}
-
-.cell:hover .icon {
-  transform: scale(1.2); /* Make the icon bigger on hover */
+@media (prefers-reduced-motion: no-preference) {
+  .icon { animation: pop 200ms ease-out; }
+  @keyframes pop { from { transform: scale(0.5); opacity: 0; } }
 }
 
 .reset {
